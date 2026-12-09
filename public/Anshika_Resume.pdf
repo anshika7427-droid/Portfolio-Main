@@ -1,0 +1,55 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1152 >>
+stream
+BT
+/F1 10.5 Tf
+48 750 Td
+15 TL
+(ANSHIKA) Tj
+T* (Software Development Engineer | Backend & Full-Stack Developer) Tj
+T* (Email: anshika7427@gmail.com | Phone: +91 9811964001) Tj
+T* (Status: Seeking Software Development Engineer \(SDE\) Internship) Tj
+T* () Tj
+T* (EDUCATION) Tj
+T* (B.Tech in Computer Science and Engineering - PSIT \(2024-2028\) | CGPA: 8.42/10) Tj
+T* (Class XII CBSE: 75.4% | Class X CBSE: 87.6%) Tj
+T* () Tj
+T* (FEATURED PROJECTS) Tj
+T* (1. Alternative Data Credit Engine for the Invisible Customer \(FastAPI, LightGBM, SHAP, React, TS\)) Tj
+T* (2. RESOLVE - AI-Powered Cybersecurity Decision Intelligence Platform \(FastAPI, SSE, Ollama, Groq\)) Tj
+T* (3. SETU - Disaster Relief Coordination Platform \(FastAPI, Firestore, Google Maps API, Gemini API\)) Tj
+T* (4. SEMS - AI-Powered Student Success Platform \(FastAPI, SQLite, JavaScript, Llama 3.3 70B\)) Tj
+T* () Tj
+T* (ACHIEVEMENTS & CERTIFICATIONS) Tj
+T* (- 150+ DSA problems solved on LeetCode with a consistent daily streak) Tj
+T* (- Selected for Google Solution Challenge \(SETU backend\)) Tj
+T* (- AWS Planning a Generative AI Project; AWS Introduction to Generative AI) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001444 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1514
+%%EOF
