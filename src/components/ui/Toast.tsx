@@ -10,7 +10,7 @@ export function Toast({ message }: ToastProps) {
 
   return (
     <div
-      className="pointer-events-none fixed bottom-6 right-6 z-50"
+      className="pointer-events-none fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50"
       role="status"
       aria-live="polite"
     >

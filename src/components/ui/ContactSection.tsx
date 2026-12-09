@@ -34,7 +34,7 @@ export function ContactSection({ onCopyEmail }: ContactSectionProps) {
       id="contact"
       className="relative z-10 scroll-mt-20 w-full bg-[#5C1A26] text-[#F5EFE6]"
     >
-      <div className="mx-auto max-w-7xl px-6 lg:px-12 py-12 md:py-16">
+      <div className="mx-auto max-w-7xl px-6 lg:px-12 pt-12 pb-24 md:py-16">
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}

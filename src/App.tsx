@@ -8,6 +8,7 @@ import { CredentialsSection } from './components/ui/CredentialsSection';
 import { ContactSection } from './components/ui/ContactSection';
 import { ProjectModal } from './components/ui/ProjectModal';
 import { Toast } from './components/ui/Toast';
+import { MobileThumbDock } from './components/ui/MobileThumbDock';
 import { PROFILE } from './data/profile';
 import type { ProjectItem } from './data/projects';
 
@@ -70,6 +71,9 @@ export function App() {
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
       />
+
+      {/* Mobile Floating Bottom Thumb-Navigation Dock */}
+      <MobileThumbDock />
 
       {/* Floating Bottom-Right Toast Notification */}
       <Toast message={toastMessage} />
