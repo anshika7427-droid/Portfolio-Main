@@ -52,13 +52,7 @@ export function App() {
         <main>
           <HeroSection onCopyEmail={handleCopyEmail} />
 
-          {/* Smooth transition from sharp Hero into frosted lower sections */}
-          <div
-            aria-hidden="true"
-            className="h-10 bg-gradient-to-b from-transparent to-[#f6f1eb]/25 backdrop-blur-[2px]"
-          />
-
-          <div className="relative z-10 border-t border-[#8C8A85]/18 bg-[#f6f1eb]/35 backdrop-blur-[6px]">
+          <div className="relative z-10 border-t border-[#8C8A85]/18 bg-[#F5EFE6] md:bg-[#f6f1eb]/35 md:backdrop-blur-[6px]">
             <ProjectsSection
               onSelectProject={setSelectedProject}
               onHoverProject={setHoveredProjectIndex}

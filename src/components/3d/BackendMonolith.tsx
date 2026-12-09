@@ -7,6 +7,9 @@ interface BackendMonolithProps {
   scrollProgressRef: React.MutableRefObject<number>;
   mouseRef: React.MutableRefObject<{ x: number; y: number }>;
   activeProjectIndex: number | null;
+  centeredMode?: boolean;
+  dragRotationRef?: React.MutableRefObject<{ x: number; y: number }>;
+  tapPulseRef?: React.MutableRefObject<number>;
 }
 
 interface AgentNodeSpec {
@@ -81,6 +84,9 @@ export function BackendMonolith({
   scrollProgressRef,
   mouseRef,
   activeProjectIndex,
+  centeredMode = false,
+  dragRotationRef,
+  tapPulseRef,
 }: BackendMonolithProps) {
   const rootRef = useRef<THREE.Group>(null);
   const outerRingRef = useRef<THREE.Mesh>(null);
@@ -114,8 +120,10 @@ export function BackendMonolith({
     const isMobile = size.width < 768;
     const damp = 1 - Math.exp(-delta * 4.5);
 
-    // Choreograph monolith horizontal/vertical staging across Hero -> Projects -> Skills -> Credentials -> Contact
-    if (isMobile) {
+    // Choreograph monolith staging: centered in MobileHero3D, side-alternating on Desktop
+    if (centeredMode) {
+      targetGroupPos.current.set(0.0, 0.02, 0.0);
+    } else if (isMobile) {
       targetGroupPos.current.set(
         Math.sin(scroll * Math.PI * 2) * 0.35,
         0.35 - scroll * 0.3,
@@ -138,11 +146,22 @@ export function BackendMonolith({
 
     rootRef.current.position.lerp(targetGroupPos.current, damp);
 
-    // Mouse-reactive tilt + continuous scroll yaw
+    // Decay tap pulse smoothly for touch feedback
+    let pulse = 0;
+    if (tapPulseRef && tapPulseRef.current > 0.001) {
+      pulse = tapPulseRef.current;
+      tapPulseRef.current = THREE.MathUtils.lerp(tapPulseRef.current, 0, Math.min(delta * 4.2, 1));
+    }
+
+    // Mouse/touch-reactive tilt + auto-rotation (stronger steady auto-rotation in centered mobile stage)
+    const dragX = dragRotationRef ? dragRotationRef.current.x : 0;
+    const dragY = dragRotationRef ? dragRotationRef.current.y : 0;
+    const autoSpin = centeredMode ? t * 0.42 : Math.sin(t * 0.22) * 0.08;
+
     const targetRotY =
-      scroll * Math.PI * 1.45 + mouseRef.current.x * 0.38 + Math.sin(t * 0.22) * 0.08;
+      (centeredMode ? autoSpin + dragX + pulse * Math.PI * 1.5 : scroll * Math.PI * 1.45 + mouseRef.current.x * 0.38 + autoSpin);
     const targetRotX =
-      mouseRef.current.y * -0.24 + Math.cos(t * 0.18) * 0.05 + scroll * 0.18;
+      (centeredMode ? dragY + Math.cos(t * 0.4) * 0.08 : mouseRef.current.y * -0.24 + Math.cos(t * 0.18) * 0.05 + scroll * 0.18);
 
     rootRef.current.rotation.y = THREE.MathUtils.lerp(
       rootRef.current.rotation.y,
@@ -155,14 +174,15 @@ export function BackendMonolith({
       damp
     );
 
-    const targetScale = isMobile ? 0.72 : 1.0;
+    const pulseScale = 1 + pulse * 0.09;
+    const targetScale = (centeredMode ? 0.88 : isMobile ? 0.72 : 1.0) * pulseScale;
     rootRef.current.scale.lerp(
       new THREE.Vector3(targetScale, targetScale, targetScale),
       damp
     );
 
     // Rotate metallic rings & wireframe lattice
-    const speedBoost = activeProjectIndex !== null ? 1.55 : 1.0;
+    const speedBoost = activeProjectIndex !== null ? 1.55 : 1 + pulse * 2.5;
     if (outerRingRef.current) {
       outerRingRef.current.rotation.z += delta * 0.16 * speedBoost;
       outerRingRef.current.rotation.x =

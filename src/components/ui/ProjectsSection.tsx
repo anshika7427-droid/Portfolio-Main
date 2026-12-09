@@ -21,7 +21,7 @@ export function ProjectsSection({
   return (
     <section
       id="projects"
-      className="relative z-10 py-24 sm:py-32 px-5 sm:px-8 lg:px-12 bg-transparent"
+      className="relative z-10 scroll-mt-20 py-12 md:py-16 px-5 sm:px-8 lg:px-12 bg-transparent"
     >
       <div className="mx-auto max-w-7xl">
         {/* Open Editorial Section Header */}
@@ -30,7 +30,7 @@ export function ProjectsSection({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-70px' }}
           transition={{ duration: 0.52, ease: EASE_EDITORIAL }}
-          className="pb-10 border-b border-[#8C8A85]/28 flex flex-col lg:flex-row lg:items-end justify-between gap-6"
+          className="pb-6 md:pb-8 border-b border-[#8C8A85]/28 flex flex-col lg:flex-row lg:items-end justify-between gap-6"
         >
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#5C1A26]">
@@ -49,7 +49,7 @@ export function ProjectsSection({
         </motion.div>
 
         {/* Alternating Full-Width Editorial Split Showcase */}
-        <div className="mt-16 sm:mt-20 space-y-20 sm:space-y-28">
+        <div className="mt-10 md:mt-12 space-y-12 md:space-y-16">
           {PROJECTS.map((project, idx) => {
             const visualFirst = idx % 2 === 0;
 
@@ -147,7 +147,7 @@ export function ProjectsSection({
                         type="button"
                         strength={4}
                         onClick={() => onSelectProject(project)}
-                        className="inline-flex items-center gap-2 border-b border-[#5C1A26] pb-1 font-mono text-xs uppercase tracking-[0.14em] text-[#5C1A26] hover:text-[#7A2334] hover:border-[#7A2334] transition-colors cursor-pointer"
+                        className="min-h-[44px] md:min-h-0 inline-flex items-center gap-2 border-b border-[#5C1A26] pb-1 font-mono text-xs uppercase tracking-[0.14em] text-[#5C1A26] hover:text-[#7A2334] hover:border-[#7A2334] active:scale-95 transition-all duration-150 cursor-pointer"
                       >
                         Inspect Architecture
                         <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

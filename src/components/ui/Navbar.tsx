@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { PROFILE } from '../../data/profile';
 import { MagneticButton } from './MagneticButton';
@@ -11,6 +11,8 @@ const NAV_LINKS = [
   { id: 'credentials', label: 'Credentials', href: '#credentials' },
   { id: 'contact', label: 'Contact', href: '#contact' },
 ];
+
+const EASE_EDITORIAL = [0.22, 1, 0.36, 1] as const;
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -53,13 +55,23 @@ export function Navbar() {
     return () => observer.disconnect();
   }, []);
 
+  // Lock body scroll while mobile drawer is open
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [mobileOpen]);
+
   const currentIndicatorId = hoveredId ?? activeId;
 
   return (
     <header
       className={`fixed top-0 inset-x-0 z-40 transition-colors duration-300 ${
-        scrolled
-          ? 'bg-[#F5EFE6]/88 backdrop-blur-sm border-b border-[#8C8A85]/28'
+        scrolled || mobileOpen
+          ? 'bg-[#F5EFE6]/92 backdrop-blur-sm border-b border-[#8C8A85]/28'
           : 'bg-transparent border-b border-[#8C8A85]/18'
       }`}
     >
@@ -69,7 +81,7 @@ export function Navbar() {
       >
         <a
           href="#hero"
-          className="flex items-baseline gap-3 group focus:outline-none"
+          className="flex items-baseline gap-3 group focus:outline-none active:scale-95 transition-transform duration-150"
         >
           <span className="font-display text-2xl font-semibold text-[#262523] tracking-tight group-hover:text-[#5C1A26] transition-colors">
             {PROFILE.name}
@@ -79,7 +91,7 @@ export function Navbar() {
           </span>
         </a>
 
-        {/* Desktop Links with Sliding Pill + Underline Indicator */}
+        {/* Desktop Links with Sliding Pill Indicator */}
         <div
           className="hidden md:flex items-center gap-2"
           onMouseLeave={() => setHoveredId(null)}
@@ -91,7 +103,7 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 onMouseEnter={() => setHoveredId(link.id)}
-                className={`relative px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors ${
+                className={`relative px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] active:scale-95 transition-all duration-150 ${
                   isHighlighted
                     ? 'text-[#5C1A26] font-medium'
                     : 'text-[#4A4A48] hover:text-[#262523]'
@@ -119,7 +131,7 @@ export function Navbar() {
             href={PROFILE.links.resume}
             download="Anshika_Resume.pdf"
             strength={4}
-            className="inline-flex items-center gap-1.5 border border-[#5C1A26] bg-[#5C1A26] px-4 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-[0.14em] text-[#F5EFE6] hover:bg-[#7A2334] hover:border-[#7A2334] transition-colors"
+            className="inline-flex items-center gap-1.5 border border-[#5C1A26] bg-[#5C1A26] px-4 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-[0.14em] text-[#F5EFE6] hover:bg-[#7A2334] hover:border-[#7A2334] active:scale-95 transition-all duration-150"
           >
             Resume
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -131,44 +143,98 @@ export function Navbar() {
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="md:hidden inline-flex items-center justify-center p-2 text-[#262523] hover:text-[#5C1A26] transition-colors"
+          aria-expanded={mobileOpen}
+          className="md:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg text-[#262523] hover:text-[#5C1A26] active:scale-95 transition-all duration-150"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </nav>
 
-      {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div className="md:hidden border-t border-[#8C8A85]/25 bg-[#F5EFE6]/96 backdrop-blur-md px-5 py-5">
-          <div className="flex flex-col gap-3.5">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className={`py-1 font-mono text-xs uppercase tracking-[0.16em] transition-colors ${
-                  activeId === link.id
-                    ? 'text-[#5C1A26] font-semibold'
-                    : 'text-[#262523] hover:text-[#5C1A26]'
-                }`}
+      {/* Animated Slide-In Mobile Drawer + Backdrop Blur */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <>
+            <motion.div
+              key="mobile-nav-backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.22 }}
+              onClick={() => setMobileOpen(false)}
+              className="md:hidden fixed inset-0 top-16 z-30 bg-[#262523]/28 backdrop-blur-xs"
+            />
+
+            <motion.div
+              key="mobile-nav-drawer"
+              initial={prefersReducedMotion ? { opacity: 0 } : { x: '100%' }}
+              animate={prefersReducedMotion ? { opacity: 1 } : { x: 0 }}
+              exit={prefersReducedMotion ? { opacity: 0 } : { x: '100%' }}
+              transition={{ duration: 0.3, ease: EASE_EDITORIAL }}
+              className="md:hidden fixed top-16 right-0 bottom-0 z-40 w-[80vw] max-w-xs border-l border-[#8C8A85]/28 bg-[#F5EFE6]/96 backdrop-blur-md px-6 py-7 shadow-2xl flex flex-col justify-between will-change-transform"
+            >
+              <div className="flex flex-col gap-2">
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8C8A85] pb-3 border-b border-[#8C8A85]/20">
+                  Navigation
+                </p>
+
+                {NAV_LINKS.map((link, idx) => {
+                  const isActive = activeId === link.id;
+                  return (
+                    <motion.a
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setMobileOpen(false)}
+                      initial={
+                        prefersReducedMotion ? false : { opacity: 0, x: 18 }
+                      }
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{
+                        duration: 0.28,
+                        delay: prefersReducedMotion ? 0 : 0.05 + idx * 0.045,
+                        ease: EASE_EDITORIAL,
+                      }}
+                      className={`min-h-[44px] flex items-center justify-between px-3 rounded-xl font-mono text-xs uppercase tracking-[0.16em] active:scale-95 transition-all duration-150 ${
+                        isActive
+                          ? 'bg-[#5C1A26]/10 text-[#5C1A26] font-semibold'
+                          : 'text-[#262523] hover:bg-[#EAE0D5]/60 hover:text-[#5C1A26]'
+                      }`}
+                    >
+                      <span>{link.label}</span>
+                      <span className="text-[10px] text-[#8C8A85]">
+                        0{idx + 1}
+                      </span>
+                    </motion.a>
+                  );
+                })}
+              </div>
+
+              <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.3,
+                  delay: prefersReducedMotion ? 0 : 0.25,
+                  ease: EASE_EDITORIAL,
+                }}
+                className="pt-5 border-t border-[#8C8A85]/25 space-y-3"
               >
-                {link.label}
-              </a>
-            ))}
-            <div className="pt-3 border-t border-[#8C8A85]/25">
-              <a
-                href={PROFILE.links.resume}
-                download="Anshika_Resume.pdf"
-                onClick={() => setMobileOpen(false)}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#5C1A26] px-4 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[#F5EFE6] hover:bg-[#7A2334] transition-colors"
-              >
-                Download Resume
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
-            </div>
-          </div>
-        </div>
-      )}
+                <a
+                  href={PROFILE.links.resume}
+                  download="Anshika_Resume.pdf"
+                  onClick={() => setMobileOpen(false)}
+                  className="min-h-[44px] inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#5C1A26] px-4 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[#F5EFE6] hover:bg-[#7A2334] active:scale-95 transition-all duration-150"
+                >
+                  Download Resume
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+                <p className="text-center font-mono text-[10px] text-[#8C8A85]">
+                  {PROFILE.email}
+                </p>
+              </motion.div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

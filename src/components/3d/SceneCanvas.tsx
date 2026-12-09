@@ -36,10 +36,13 @@ class WebGLErrorBoundary extends Component<
 export function SceneCanvas({ activeProjectIndex = null }: SceneCanvasProps) {
   const scrollProgressRef = useRef(0);
   const mouseRef = useRef({ x: 0, y: 0 });
-  const [mounted, setMounted] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
+    const mq = window.matchMedia('(min-width: 768px)');
+    const syncViewport = () => setIsDesktop(mq.matches);
+    syncViewport();
+    mq.addEventListener('change', syncViewport);
 
     const handleScroll = () => {
       const doc = document.documentElement;
@@ -60,13 +63,15 @@ export function SceneCanvas({ activeProjectIndex = null }: SceneCanvasProps) {
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
 
     return () => {
+      mq.removeEventListener('change', syncViewport);
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('pointermove', handlePointerMove);
     };
   }, []);
 
-  if (!mounted) {
-    return <div className="fixed inset-0 w-screen h-screen z-0 bg-[#F5EFE6]" />;
+  // On mobile (< 768px), skip full-screen background WebGL so Hero uses its dedicated touch-interactive stage with zero text overlap
+  if (!isDesktop) {
+    return null;
   }
 
   return (

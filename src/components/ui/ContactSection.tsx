@@ -32,15 +32,15 @@ export function ContactSection({ onCopyEmail }: ContactSectionProps) {
   return (
     <footer
       id="contact"
-      className="relative z-10 w-full bg-[#5C1A26] text-[#F5EFE6]"
+      className="relative z-10 scroll-mt-20 w-full bg-[#5C1A26] text-[#F5EFE6]"
     >
-      <div className="mx-auto max-w-7xl px-6 lg:px-12 pt-16 sm:pt-20 pb-12">
+      <div className="mx-auto max-w-7xl px-6 lg:px-12 py-12 md:py-16">
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.55, ease: EASE_EDITORIAL }}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end pb-16 border-b border-[#F5EFE6]/20"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end pb-10 md:pb-12 border-b border-[#F5EFE6]/20"
         >
           {/* Left Monumental Editorial Statement */}
           <div className="lg:col-span-7">
@@ -56,19 +56,31 @@ export function ContactSection({ onCopyEmail }: ContactSectionProps) {
             </p>
 
             {/* Magnetic High-Contrast Cream / Outline CTAs */}
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="mt-8 grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-3.5">
               <MagneticButton
                 href={`mailto:${PROFILE.email}`}
-                className="inline-flex items-center gap-2 rounded-full bg-[#F5EFE6] px-6 py-3 text-sm font-medium text-[#5C1A26] hover:bg-[#EAE0D5] transition-colors"
+                wrapperClassName="w-full sm:w-auto"
+                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full bg-[#F5EFE6] px-5 sm:px-6 py-3 text-sm font-medium text-[#5C1A26] hover:bg-[#EAE0D5] active:scale-95 transition-all duration-150"
               >
-                <Mail className="h-4 w-4" />
+                <Mail className="h-4 w-4 shrink-0" />
                 Email Anshika
+              </MagneticButton>
+
+              <MagneticButton
+                href={PROFILE.links.resume}
+                download="Anshika_Resume.pdf"
+                wrapperClassName="w-full sm:w-auto"
+                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full border border-[#F5EFE6]/40 px-5 py-3 font-mono text-xs uppercase tracking-[0.12em] text-[#F5EFE6] hover:bg-[#F5EFE6] hover:text-[#5C1A26] active:scale-95 transition-all duration-150"
+              >
+                <FileDown className="h-3.5 w-3.5 shrink-0" />
+                Resume
               </MagneticButton>
 
               <MagneticButton
                 type="button"
                 onClick={handleCopyClick}
-                className="inline-flex items-center gap-2 rounded-full border border-[#F5EFE6]/40 px-5 py-3 font-mono text-xs text-[#F5EFE6] hover:bg-[#F5EFE6]/10 hover:border-[#F5EFE6] transition-colors cursor-pointer"
+                wrapperClassName="col-span-2 sm:col-span-1 w-full sm:w-auto"
+                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full border border-[#F5EFE6]/40 px-5 py-3 font-mono text-xs text-[#F5EFE6] hover:bg-[#F5EFE6]/10 hover:border-[#F5EFE6] active:scale-95 transition-all duration-150 cursor-pointer"
               >
                 {copied ? (
                   <>
@@ -82,15 +94,6 @@ export function ContactSection({ onCopyEmail }: ContactSectionProps) {
                   </>
                 )}
               </MagneticButton>
-
-              <MagneticButton
-                href={PROFILE.links.resume}
-                download="Anshika_Resume.pdf"
-                className="inline-flex items-center gap-2 rounded-full border border-[#F5EFE6]/40 px-5 py-3 font-mono text-xs uppercase tracking-[0.12em] text-[#F5EFE6] hover:bg-[#F5EFE6] hover:text-[#5C1A26] transition-colors"
-              >
-                <FileDown className="h-3.5 w-3.5" />
-                Resume
-              </MagneticButton>
             </div>
           </div>
 
@@ -103,7 +106,7 @@ export function ContactSection({ onCopyEmail }: ContactSectionProps) {
               <button
                 type="button"
                 onClick={handleCopyClick}
-                className="inline-flex items-center gap-2 font-mono text-xs sm:text-sm text-[#F5EFE6] hover:text-[#EAE0D5] transition-colors cursor-pointer group"
+                className="min-h-[44px] inline-flex items-center gap-2 font-mono text-xs sm:text-sm text-[#F5EFE6] hover:text-[#EAE0D5] active:scale-95 transition-all duration-150 cursor-pointer group"
                 title="Click to copy email"
               >
                 <span>{PROFILE.email}</span>
@@ -121,7 +124,7 @@ export function ContactSection({ onCopyEmail }: ContactSectionProps) {
               </span>
               <a
                 href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`}
-                className="inline-flex items-center gap-1.5 font-mono text-xs sm:text-sm text-[#F5EFE6] hover:underline"
+                className="min-h-[44px] inline-flex items-center gap-1.5 font-mono text-xs sm:text-sm text-[#F5EFE6] hover:underline active:scale-95 transition-all duration-150"
               >
                 <Phone className="h-3.5 w-3.5 text-[#EAE0D5]/70" />
                 {PROFILE.phone}
@@ -137,7 +140,7 @@ export function ContactSection({ onCopyEmail }: ContactSectionProps) {
                   href={PROFILE.links.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-[#F5EFE6] hover:text-[#EAE0D5] transition-colors"
+                  className="min-h-[44px] inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-[#F5EFE6] hover:text-[#EAE0D5] active:scale-95 transition-all duration-150"
                 >
                   <Github className="h-3.5 w-3.5" />
                   GitHub
@@ -147,7 +150,7 @@ export function ContactSection({ onCopyEmail }: ContactSectionProps) {
                   href={PROFILE.links.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-[#F5EFE6] hover:text-[#EAE0D5] transition-colors"
+                  className="min-h-[44px] inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-[#F5EFE6] hover:text-[#EAE0D5] active:scale-95 transition-all duration-150"
                 >
                   <Linkedin className="h-3.5 w-3.5" />
                   LinkedIn
@@ -159,7 +162,7 @@ export function ContactSection({ onCopyEmail }: ContactSectionProps) {
         </motion.div>
 
         {/* Footer Colophon */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px] text-[#EAE0D5]/70">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px] text-[#EAE0D5]/70">
           <p>
             © {new Date().getFullYear()} {PROFILE.name} · Software Development
             Engineer

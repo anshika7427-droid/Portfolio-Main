@@ -10,7 +10,7 @@ export function SkillsSection() {
   return (
     <section
       id="skills"
-      className="relative z-10 py-24 sm:py-32 px-5 sm:px-8 lg:px-12 bg-transparent"
+      className="relative z-10 scroll-mt-20 py-12 md:py-16 px-5 sm:px-8 lg:px-12 bg-transparent"
     >
       <div className="mx-auto max-w-7xl">
         {/* Open Editorial Header */}
@@ -19,7 +19,7 @@ export function SkillsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-70px' }}
           transition={{ duration: 0.52, ease: EASE_EDITORIAL }}
-          className="pb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6"
+          className="pb-6 md:pb-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6"
         >
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#5C1A26]">

@@ -1,0 +1,32 @@
+# Project Requirements — Anshika 3D Interactive Portfolio
+# Note: This is a Node.js / Vite / React / TypeScript project (no Python packages).
+# Install dependencies via: npm install (reads package.json & package-lock.json)
+
+# System Runtime
+node>=22.19.0
+npm>=10.9.3
+
+# Production Dependencies
+react==19.3.1
+react-dom==19.3.1
+three==0.173.0
+@react-three/fiber==9.8.2
+@react-three/drei==10.7.9
+framer-motion==12.43.0
+lucide-react==0.475.0
+
+# Development & Build Dependencies
+vite==6.4.6
+@vitejs/plugin-react==4.7.0
+tailwindcss==4.3.5
+@tailwindcss/vite==4.3.5
+typescript==5.7.3
+@types/react==19.3.3
+@types/react-dom==19.3.0
+@types/three==0.173.0
+
+# Common Commands
+# npm install      -> Install all dependencies
+# npm run dev      -> Start local Vite development server
+# npm run build    -> Type-check and build production bundle into dist/
+# npm run preview  -> Preview production build locally

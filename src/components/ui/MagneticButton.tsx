@@ -4,6 +4,7 @@ import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-moti
 interface MagneticBaseProps {
   children: React.ReactNode;
   className?: string;
+  wrapperClassName?: string;
   strength?: number;
 }
 
@@ -22,7 +23,13 @@ interface MagneticButtonElementProps
 type MagneticButtonProps = MagneticAnchorProps | MagneticButtonElementProps;
 
 export function MagneticButton(props: MagneticButtonProps) {
-  const { children, className = '', strength = 6, ...rest } = props;
+  const {
+    children,
+    className = '',
+    wrapperClassName = '',
+    strength = 6,
+    ...rest
+  } = props;
   const ref = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
@@ -48,7 +55,7 @@ export function MagneticButton(props: MagneticButtonProps) {
   if ('href' in props && props.href !== undefined) {
     const { href, ...anchorProps } = rest as Omit<
       MagneticAnchorProps,
-      'children' | 'className' | 'strength'
+      'children' | 'className' | 'wrapperClassName' | 'strength'
     >;
     return (
       <motion.div
@@ -56,9 +63,13 @@ export function MagneticButton(props: MagneticButtonProps) {
         style={{ x: springX, y: springY }}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
-        className="inline-block"
+        className={`inline-block ${wrapperClassName}`}
       >
-        <a href={href} className={`btn-shimmer ${className}`} {...anchorProps}>
+        <a
+          href={href}
+          className={`btn-shimmer active:scale-95 transition-transform duration-150 ${className}`}
+          {...anchorProps}
+        >
           {children}
         </a>
       </motion.div>
@@ -67,7 +78,7 @@ export function MagneticButton(props: MagneticButtonProps) {
 
   const buttonProps = rest as Omit<
     MagneticButtonElementProps,
-    'children' | 'className' | 'strength'
+    'children' | 'className' | 'wrapperClassName' | 'strength'
   >;
   return (
     <motion.div
@@ -75,9 +86,12 @@ export function MagneticButton(props: MagneticButtonProps) {
       style={{ x: springX, y: springY }}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="inline-block"
+      className={`inline-block ${wrapperClassName}`}
     >
-      <button className={`btn-shimmer ${className}`} {...buttonProps}>
+      <button
+        className={`btn-shimmer active:scale-95 transition-transform duration-150 ${className}`}
+        {...buttonProps}
+      >
         {children}
       </button>
     </motion.div>

@@ -65,7 +65,7 @@ export function TiltCard({
                 transformStyle: 'preserve-3d',
               }
         }
-        className={`spotlight-card will-change-transform ${className}`}
+        className={`spotlight-card will-change-transform active:scale-95 transition-transform duration-150 ${className}`}
       >
         {children}
       </motion.div>
